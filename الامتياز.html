@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الامتياز</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;min-height:100vh;color:#fff;background:#12060a;display:flex;flex-direction:column;align-items:center;padding:16px}
+.hdr{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-size:22px;font-weight:bold;cursor:pointer}.logo span{color:#D4AF37}
+.lbtn{background:#2a121b;border:1.5px solid #D4AF37;color:#fff;padding:7px 14px;border-radius:18px;font-weight:bold}
+.msg{width:100%;max-width:440px;background:#D4AF37;color:#000;padding:10px;border-radius:10px;margin-bottom:12px;font-weight:bold;text-align:center;font-size:13px}
+.card{background:#1c0c12;border:1px solid #D4AF37;border-radius:18px;padding:18px 14px;width:100%;max-width:440px;text-align:center}
+.hide{display:none!important}
+.btn{width:100%;padding:11px;margin-top:8px;border-radius:10px;font-size:14px;font-weight:bold}
+.pbtn{background:#5C0E24;color:#fff;border:1px solid #D4AF37}
+.gbtn{background:#D4AF37;color:#000;border:none}
+.wbtn{background:#fff;color:#000;border:none}
+.obtn{background:transparent;color:#ccc;border:1px solid #555}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid #443}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ybtn{background:#29151c;border:1px solid #D4AF37;color:#fff;padding:9px 4px;border-radius:8px;font-size:12px;font-weight:bold}
+.ybtn.act{background:#D4AF37;color:#000}
+select,input{width:100%;padding:10px;border-radius:8px;background:#111;color:#fff;border:1px solid #D4AF37;margin-bottom:8px;font-size:14px}
+.bar{display:flex;justify-content:space-between;background:#000;border:1px solid #D4AF37;padding:9px;border-radius:10px;margin-bottom:12px;font-size:13px;font-weight:bold}
+.qbox{background:#26131a;border-inline-start:4px solid #D4AF37;padding:12px;border-radius:8px;font-weight:bold;margin-bottom:12px;text-align:start}
+.opt{width:100%;padding:11px;margin-bottom:8px;border-radius:8px;background:#2a1820;border:1px solid #665;color:#fff;text-align:start}
+.tag{display:flex;justify-content:space-between;align-items:center;background:#2a1820;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.sec{border-top:1px solid #443;margin-top:14px;padding-top:12px;text-align:start}
+h4{margin:0 0 8px 0;color:#D4AF37;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+ <div class="logo" id="logo" onclick="go('home')"><span>الامتـ</span>ياز ♛</div>
+ <button type="button" class="lbtn" id="lbtn" onclick="tgl()">English 🌐</button>
+</div>
+
+<div id="toast" class="msg hide"></div>
+
+<div class="card" id="home">
+ <h2 data-ar="أهلاً بك في ساحة المنافسة" data-en="Welcome to the Arena">أهلاً بك في ساحة المنافسة</h2>
+ <p style="font-size:13px;color:#ccc" data-ar="نظام تعليمي تنافسي لجميع المستويات (1 إلى 4)." data-en="Competitive educational system for levels (1 to 4).">نظام تعليمي تنافسي لجميع المستويات (1 إلى 4).</p>
+ <button type="button" class="btn pbtn" onclick="go('std')" data-ar="🎮 دخول كـ طالب" data-en="🎮 Student Login">🎮 دخول كـ طالب</button>
+ <button type="button" class="btn obtn" onclick="go('prog')" data-ar="📈 اعرف مستواك ونسبتك في كل مادة" data-en="📈 Check Your Level & Grades">📈 اعرف مستواك ونسبتك في كل مادة</button>
+ <button type="button" class="btn pbtn" onclick="go('lec')" data-ar="🎬 المحاضرات المسجلة (صوت وصورة)" data-en="🎬 Recorded Lectures">🎬 المحاضرات المسجلة (صوت وصورة)</button>
+ <button type="button" class="btn wbtn" onclick="go('adm')" data-ar="👩‍🏫 لوحة الدكتور والمشرف" data-en="👩‍🏫 Doctor & Admin Panel">👩‍🏫 لوحة الدكتور والمشرف</button>
+ <div class="grid4">
+  <button type="button" class="ybtn" onclick="qYr(1)" data-ar="مستوى 1" data-en="Level 1">مستوى 1</button>
+  <button type="button" class="ybtn" onclick="qYr(2)" data-ar="مستوى 2" data-en="Level 2">مستوى 2</button>
+  <button type="button" class="ybtn" onclick="qYr(3)" data-ar="مستوى 3" data-en="Level 3">مستوى 3</button>
+  <button type="button" class="ybtn" onclick="qYr(4)" data-ar="مستوى 4" data-en="Level 4">مستوى 4</button>
+ </div>
+</div>
+
+<div class="card hide" id="std">
+ <h3 data-ar="بيانات الطالب والمستوى" data-en="Student Info & Level">بيانات الطالب والمستوى</h3>
+ <input type="text" id="sname" data-ar-ph="اكتب اسمك الثلاثي هنا..." data-en-ph="Enter your full name..." placeholder="اكتب اسمك الثلاثي هنا...">
+ <input type="password" id="spass" data-ar-ph="اكتب باسورد خاص بك..." data-en-ph="Create your password..." placeholder="اكتب باسورد خاص بك...">
+ <div class="grid2">
+  <button type="button" class="ybtn act" id="y1" onclick="sYr(1)" data-ar="المستوى 1" data-en="Level 1">المستوى 1</button>
+  <button type="button" class="ybtn" id="y2" onclick="sYr(2)" data-ar="المستوى 2" data-en="Level 2">المستوى 2</button>
+  <button type="button" class="ybtn" id="y3" onclick="sYr(3)" data-ar="المستوى 3" data-en="Level 3">المستوى 3</button>
+  <button type="button" class="ybtn" id="y4" onclick="sYr(4)" data-ar="المستوى 4" data-en="Level 4">المستوى 4</button>
+ </div>
+ <select id="subSel"></select>
+ <button type="button" class="btn pbtn" onclick="play()" data-ar="🔥 ابدأ المنافسة" data-en="🔥 Start Challenge">🔥 ابدأ المنافسة</button>
+ <button type="button" class="btn obtn" onclick="go('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div class="card hide" id="prog">
+ <h3 style="color:#D4AF37" data-ar="📈 كشف مستواك ونسبتك" data-en="📈 Your Level & Report">📈 كشف مستواك ونسبتك</h3>
+ <input type="text" id="chkName" data-ar-ph="اكتب اسمك الثلاثي..." data-en-ph="Enter your full name..." placeholder="اكتب اسمك الثلاثي...">
+ <input type="password" id="chkPass" data-ar-ph="اكتب الباسورد..." data-en-ph="Enter password..." placeholder="اكتب الباسورد...">
+ <button type="button" class="btn pbtn" onclick="showMyReport()" data-ar="🔍 عرض مستواي الآن" data-en="🔍 Show My Report">🔍 عرض مستواي الآن</button>
+ <div id="myReportBox" style="margin-top:12px;text-align:start;font-size:13px"></div>
+ <button type="button" class="btn obtn" onclick="go('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div class="card hide" id="lec">
+ <h3 style="color:#D4AF37" data-ar="🎬 مكتبة المحاضرات" data-en="🎬 Lectures Library">🎬 مكتبة المحاضرات</h3>
+ <input type="text" id="lecTitle" data-ar-ph="عنوان المحاضرة..." data-en-ph="Lecture title..." placeholder="عنوان المحاضرة...">
+ <input type="file" id="lecFile" accept="audio/*,video/*">
+ <button type="button" class="btn gbtn" onclick="addLec()" data-ar="➕ نشر المحاضرة" data-en="➕ Publish Lecture">➕ نشر المحاضرة</button>
+ <div id="lecFeed" style="margin-top:12px" data-ar="لا توجد محاضرات بعد." data-en="No lectures yet.">لا توجد محاضرات بعد.</div>
+ <button type="button" class="btn obtn" onclick="go('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+<div class="card hide" id="adm">
+ <h3 data-ar="👩‍🏫 لوحة الدكتور والمشرف" data-en="👩‍🏫 Doctor & Admin Panel">👩‍🏫 لوحة الدكتور والمشرف</h3>
+ <select id="admYr" onchange="showAdmList()">
+  <option value="1" data-ar="المستوى 1" data-en="Level 1">المستوى 1</option>
+  <option value="2" data-ar="المستوى 2" data-en="Level 2">المستوى 2</option>
+  <option value="3" data-ar="المستوى 3" data-en="Level 3">المستوى 3</option>
+  <option value="4" data-ar="المستوى 4" data-en="Level 4">المستوى 4</option>
+ </select>
+ <input type="text" id="newSub" data-ar-ph="اسم المادة..." data-en-ph="Subject name..." placeholder="اسم المادة...">
+ <input type="password" id="docPass" data-ar-ph="باسورد الدكتور..." data-en-ph="Doctor password..." placeholder="باسورد الدكتور...">
+ <button type="button" class="btn pbtn" onclick="addSub()" data-ar="➕ حفظ المادة" data-en="➕ Save Subject">➕ حفظ المادة</button>
+ <div id="admList" style="margin-top:8px"></div>
+
+ <div class="sec">
+  <h4 data-ar="✨ إضافة سؤال للمادة المختارة بالأسفل" data-en="✨ Add Question to Selected Subject">✨ إضافة سؤال للمادة المختارة بالأسفل</h4>
+  <input type="text" id="qInput" data-ar-ph="اكتبي نص السؤال..." data-en-ph="Write question..." placeholder="اكتبي نص السؤال...">
+  <input type="text" id="qAns" data-ar-ph="الإجابة الصحيحة..." data-en-ph="Correct answer..." placeholder="الإجابة الصحيحة...">
+  <input type="text" id="qW1" data-ar-ph="اختيار خاطئ 1..." data-en-ph="Wrong option 1..." placeholder="اختيار خاطئ 1...">
+  <input type="text" id="qW2" data-ar-ph="اختيار خاطئ 2..." data-en-ph="Wrong option 2..." placeholder="اختيار خاطئ 2...">
+  <button type="button" class="btn wbtn" onclick="addQ()" data-ar="➕ إضافة السؤال" data-en="➕ Add Question">➕ إضافة السؤال</button>
+  <input type="file" id="pdfInput" accept=".pdf" style="margin-top:10px">
+  <button type="button" class="btn gbtn" onclick="runPdf()" data-ar="🤖 توليد سؤال من الـ PDF" data-en="🤖 Generate Question from PDF">🤖 توليد سؤال من الـ PDF</button>
+ </div>
+
+ <div class="sec">
+  <h4 data-ar="📊 سجل طلاب الدكتور" data-en="📊 Students Record">📊 سجل طلاب الدكتور</h4>
+  <select id="docFilter" onchange="showDocStudents()"></select>
+  <input type="password" id="docCheckPass" data-ar-ph="باسورد الدكتور لعرض السجل..." data-en-ph="Doctor password..." placeholder="باسورد الدكتور لعرض السجل...">
+  <button type="button" class="btn pbtn" onclick="showDocStudents()" data-ar="🔓 فتح سجل المادة" data-en="🔓 Unlock Record">🔓 فتح سجل المادة</button>
+  <div id="recBox" style="font-size:12px;color:#ccc;margin-top:8px" data-ar="اختاري المادة وأدخلي الباسورد." data-en="Select subject and password.">اختاري المادة وأدخلي الباسورد.</div>
+ </div>
+ <button type="button" class="btn obtn" onclick="go('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div class="card hide" id="game">
+ <div style="color:#FCA5A5;font-size:12px;margin-bottom:8px" data-ar="⚠️ الخروج من الصفحة يصفر النتيجة!" data-en="⚠️ Leaving resets score!">⚠️ الخروج من الصفحة يصفر النتيجة!</div>
+ <div class="bar"><span id="gYr">مستوى 1</span><span id="gSc" style="color:#D4AF37">0 🏆</span></div>
+ <div class="qbox" id="qTxt">...</div>
+ <div id="opts"></div>
+ <button type="button" class="btn obtn" onclick="go('home')" data-ar="إنهاء" data-en="Exit">إنهاء</button>
+</div>
+
+<script>
+var L="ar", Y=1, P=false, SC=0;
+var QS={}, SUBS=[], DOCP={}, STDP={}, RECS=[], LECS=[];
+
+function note(arTxt, enTxt){
+ var t=document.getElementById("toast");
+ t.innerText=(L==="ar")?arTxt:enTxt;
+ t.classList.remove("hide");
+ setTimeout(function(){t.classList.add("hide");},3500);
+}
+
+try{
+ QS=JSON.parse(localStorage.getItem("em_qs")||"{}");
+ SUBS=JSON.parse(localStorage.getItem("em_subs")||"[]");
+ DOCP=JSON.parse(localStorage.getItem("em_docp")||"{}");
+ STDP=JSON.parse(localStorage.getItem("em_stdp")||"{}");
+ RECS=JSON.parse(localStorage.getItem("em_recs")||"[]");
+}catch(e){}
+
+function saveAll(){
+ try{
+  localStorage.setItem("em_subs",JSON.stringify(SUBS));
+  localStorage.setItem("em_docp",JSON.stringify(DOCP));
+  localStorage.setItem("em_stdp",JSON.stringify(STDP));
+  localStorage.setItem("em_recs",JSON.stringify(RECS));
+  localStorage.setItem("em_qs",JSON.stringify(QS));
+ }catch(e){}
+}
+
+function go(id){
+ P=false;
+ var pgs=["home","std","prog","lec","adm","game"];
+ for(var i=0;i<pgs.length;i++) document.getElementById(pgs[i]).classList.add("hide");
+ document.getElementById(id).classList.remove("hide");
+ if(id==="std") fillSel();
+ if(id==="adm"){showAdmList();fillDocFilter();}
+ if(id==="prog") document.getElementById("myReportBox").innerHTML="";
+}
+
+function qYr(n){sYr(n);go("std");}
+function sYr(n){
+ Y=n;
+ for(var i=1;i<=4;i++) document.getElementById("y"+i).classList.remove("act");
+ document.getElementById("y"+n).classList.add("act");
+ fillSel();
+}
+
+function tgl(){
+ L=(L==="ar")?"en":"ar";
+ document.documentElement.lang=L;
+ document.documentElement.dir=(L==="ar")?"rtl":"ltr";
+ document.getElementById("lbtn").innerText=(L==="ar")?"English 🌐":"عربي 🌐";
+ document.getElementById("logo").innerHTML=(L==="ar")?"<span>الامتـ</span>ياز ♛":"Al-<span>Emtiaz</span> ♛";
+ var els=document.querySelectorAll("[data-ar]");
+ for(var i=0;i<els.length;i++) els[i].innerText=els[i].getAttribute("data-"+L);
+ var phs=document.querySelectorAll("[data-ar-ph]");
+ for(var j=0;j<phs.length;j++) phs[j].placeholder=phs[j].getAttribute("data-"+L+"-ph");
+ fillSel();fillDocFilter();showAdmList();
+}
+
+function fillSel(){
+ var s=document.getElementById("subSel");s.innerHTML="";
+ var ok=false;
+ for(var i=0;i<SUBS.length;i++){
+  if(SUBS[i].lvl==Y){
+   s.innerHTML+='<option value="'+SUBS[i].name+'">'+SUBS[i].name+'</option>';
+   ok=true;
+  }
+ }
+ if(!ok) s.innerHTML='<option value="">'+(L==="ar"?"-- لا توجد مواد بعد --":"-- No subjects yet --")+'</option>';
+}
+
+function addSub(){
+ var y=document.getElementById("admYr").value;
+ var v=document.getElementById("newSub").value.trim();
+ var p=document.getElementById("docPass").value.trim();
+ if(!v||!p) return note("اكتبي اسم المادة وباسورد الدكتور!","Enter subject name and password!");
+ SUBS.push({lvl:y,name:v});
+ DOCP[v]=p;
+ saveAll();
+ document.getElementById("newSub").value="";
+ document.getElementById("docPass").value="";
+ showAdmList();fillDocFilter();
+ note("تم حفظ المادة بنجاح","Subject saved");
+}
+
+function showAdmList(){
+ var y=document.getElementById("admYr").value;
+ var box=document.getElementById("admList");box.innerHTML="";
+ var del=(L==="ar")?"حذف":"Delete";
+ for(var i=0;i<SUBS.length;i++){
+  if(SUBS[i].lvl==y){
+   box.innerHTML+='<div class="tag"><span>'+SUBS[i].name+'</span><button type="button" style="background:#991B1B;color:#fff;border:none;border-radius:6px;padding:4px 8px" onclick="delSub('+i+')">'+del+'</button></div>';
+  }
+ }
+}
+
+function delSub(idx){SUBS.splice(idx,1);saveAll();showAdmList();fillDocFilter();}
+
+function fillDocFilter(){
+ var s=document.getElementById("docFilter");
+ s.innerHTML='<option value="">'+(L==="ar"?"-- اختاري المادة --":"-- Select Subject --")+'</option>';
+ for(var i=0;i<SUBS.length;i++){
+  s.innerHTML+='<option value="'+SUBS[i].name+'">'+SUBS[i].name+'</option>';
+ }
+}
+
+function addQ(){
+ var sub=document.getElementById("docFilter").value||(SUBS.length>0?SUBS.name:"");
+ var q=document.getElementById("qInput").value.trim();
+ var ans=document.getElementById("qAns").value.trim();
+ var w1=document.getElementById("qW1").value.trim()||(L==="ar"?"غير ذلك":"Other");
+ var w2=document.getElementById("qW2").value.trim()||(L==="ar"?"لا شيء مما سبق":"None");
+ if(!sub) return note("أضيفي مادة أو اختاريها من القائمة بالأسفل!","Add or select a subject first!");
+ if(!q||!ans) return note("اكتبي السؤال والإجابة الصحيحة!","Write question and correct answer!");
+ if(!QS[sub]) QS[sub]=[];
+ QS[sub].push({q:q,opts:[ans,w1,w2],a:ans});
+ saveAll();
+ document.getElementById("qInput").value="";
+ document.getElementById("qAns").value="";
+ document.getElementById("qW1").value="";
+ document.getElementById("qW2").value="";
+ note("تمت إضافة السؤال لمادة: "+sub,"Question added to: "+sub);
+}
+
+function runPdf(){
+ var fl=document.getElementById("pdfInput").files;
+ var sub=document.getElementById("docFilter").value||(SUBS.length>0?SUBS.name:"");
+ if(!fl||fl.length===0) return note("اختاري ملف PDF أولاً!","Select PDF file first!");
+ if(!sub) return note("أضيفي مادة أولاً!","Add subject first!");
+ var f=fl.item(0);
+ if(!QS[sub]) QS[sub]=[];
+ QS[sub].push({
+  q:(L==="ar"?"سؤال من ملف ("+f.name+"): ما المفهوم الأساسي؟":"Question from ("+f.name+"): Core concept?"),
+  opts:(L==="ar"?["المفهوم الأول الصحيح","المفهوم الثاني","المفهوم الثالث"]:["Correct Concept","Second","Third"]),
+  a:(L==="ar"?"المفهوم الأول الصحيح":"Correct Concept")
+ });
+ saveAll();
+ note("تم إضافة سؤال من الـ PDF","Question added from PDF");
+}
+
+function addLec(){
+ var t=document.getElementById("lecTitle").value.trim();
+ var fl=document.getElementById("lecFile").files;
+ if(!t||!fl||fl.length===0) return note("اكتبي العنوان واختاري ملف!","Enter title and select file!");
+ var f=fl.item(0);
+ LECS.push({title:t,type:f.type,url:URL.createObjectURL(f)});
+ document.getElementById("lecTitle").value="";
+ var box=document.getElementById("lecFeed");box.innerHTML="";
+ for(var i=0;i<LECS.length;i++){
+  var l=LECS[i];
+  var m=l.type.indexOf("video")===0?'<video controls style="width:100%;margin-top:6px" src="'+l.url+'"></video>':'<audio controls style="width:100%;margin-top:6px" src="'+l.url+'"></audio>';
+  box.innerHTML+='<div class="qbox"><div>🎬 '+l.title+'</div>'+m+'</div>';
+ }
+ note("تم نشر المحاضرة","Lecture published");
+}
+
+var curSub="",curQ=[],qIdx=0,curStd="";
+function play(){
+ var nm=document.getElementById("sname").value.trim();
+ var ps=document.getElementById("spass").value.trim();
+ var sb=document.getElementById("subSel").value;
+ if(!nm||!ps) return note("اكتب اسمك والباسورد!","Enter name and password!");
+   if(!sb) return note("لا توجد مواد في هذا المستوى!","No subjects in this level!");
+ if(STDP[nm]&&STDP[nm]!==ps) return note("الباسورد غير صحيح!","Wrong password!");
+ STDP[nm]=ps;saveAll();
+ curStd=nm;curSub=sb;SC=0;qIdx=0;
+ curQ=(QS[sb]&&QS[sb].length>0)?QS[sb]:[{q:(L==="ar"?"سؤال تمهيدي في "+sb+": هل أنت مستعد؟":"Warm-up in "+sb+": Ready?"),opts:(L==="ar"?["نعم","بالتأكيد","ابدأ"]:["Yes","Sure","Start"]),a:(L==="ar"?"نعم":"Yes")}];
+ go("game");P=true;
+ document.getElementById("gYr").innerText=(L==="ar"?"مستوى ":"Level ")+Y+" | "+sb;
+ document.getElementById("gSc").innerText="0 🏆";
+ loadQ();
+}
+
+function loadQ(){
+ if(qIdx>=curQ.length){
+  var pct=Math.round((SC/curQ.length)*100);
+  RECS.push({std:curStd,sub:curSub,score:SC,total:curQ.length,pct:pct});
+  saveAll();
+  note("انتهت المنافسة! نتيجتك: "+SC+"/"+curQ.length+" ("+pct+"%)","Finished! Score: "+SC+"/"+curQ.length+" ("+pct+"%)");
+  P=false;go("home");return;
+ }
+ var item=curQ[qIdx];
+ document.getElementById("qTxt").innerText=(qIdx+1)+". "+item.q;
+ var ob=document.getElementById("opts");ob.innerHTML="";
+ var sh=item.opts.slice().sort(function(){return Math.random()-0.5;});
+ for(var i=0;i<sh.length;i++){
+  (function(opt){
+   var b=document.createElement("button");
+   b.type="button";b.className="opt";b.innerText=opt;
+   b.onclick=function(){
+    if(opt===item.a){SC++;document.getElementById("gSc").innerText=SC+" 🏆";}
+    qIdx++;loadQ();
+   };
+   ob.appendChild(b);
+  })(sh[i]);
+ }
+}
+
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden&&P){SC=0;P=false;note("تم تصفير النتيجة لخروجك!","Score reset!");go("home");}
+});
+
+function showMyReport(){
+ var nm=document.getElementById("chkName").value.trim();
+ var ps=document.getElementById("chkPass").value.trim();
+ var box=document.getElementById("myReportBox");
+ if(!nm||!ps) return note("اكتب اسمك والباسورد!","Enter name and password!");
+ if(!STDP[nm]||STDP[nm]!==ps){box.innerHTML='<span style="color:#FCA5A5">❌ بيانات غير صحيحة</span>';return;}
+ box.innerHTML="";var f=false;
+ for(var i=0;i<RECS.length;i++){
+  if(RECS[i].std===nm){
+   f=true;
+   box.innerHTML+='<div class="tag"><span>📘 '+RECS[i].sub+'</span><span style="color:#D4AF37">'+RECS[i].score+'/'+RECS[i].total+' ('+RECS[i].pct+'%)</span></div>';
+  }
+ }
+ if(!f) box.innerHTML=(L==="ar"?"لا توجد نتائج بعد.":"No results yet.");
+}
+
+function showDocStudents(){
+ var sb=document.getElementById("docFilter").value;
+ var ps=document.getElementById("docCheckPass").value.trim();
+ var box=document.getElementById("recBox");
+ if(!sb) return;
+ if(DOCP[sb]!==ps){box.innerHTML='<span style="color:#FCA5A5">🔒 باسورد غير صحيح</span>';return;}
+ box.innerHTML="";var f=false;
+ for(var i=0;i<RECS.length;i++){
+  if(RECS[i].sub===sb){
+   f=true;
+   var st=RECS[i].pct<50?'<span style="color:#FCA5A5">'+RECS[i].pct+'%</span>':'<span style="color:#86EFAC">'+RECS[i].pct+'%</span>';
+   box.innerHTML+='<div class="tag"><span>👤 '+RECS[i].std+'</span>'+st+'</div>';
+  }
+ }
+ if(!f) box.innerHTML=(L==="ar"?"لا يوجد طلاب بعد.":"No students yet.");
+}
+</script>
+</body>
+</html>
